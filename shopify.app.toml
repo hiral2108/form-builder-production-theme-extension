@@ -10,6 +10,14 @@ url = "https://forms.klaxon.app/shopify/webhooks"
 subpath = "shopify"
 prefix = "apps"
 
+[network_access]
+allowed_sources = [
+  "https://forms-api.klaxon.app",
+  "https://www.cloudflare.com",
+  "https://*.crisp.chat",
+  "wss://*.crisp.chat"
+]
+
 [pos]
 embedded = true
 
