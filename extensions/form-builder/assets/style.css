@@ -516,7 +516,6 @@
   min-width: 360px;
   max-width: 480px;
   background-color: var(--form-bg-color) !important;
-  border: 1px solid #e2e8f0 !important; 
   border-radius: 16px !important;       
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;         
   box-sizing: border-box;
@@ -529,8 +528,9 @@
 }
 
 .gform-wrapper .gform-popup-box form {
-  display: inline-block !important;
-  min-width: 100% !important;
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
 }
 
 .gform-wrapper .gform-popup-box::-webkit-scrollbar {
@@ -637,9 +637,9 @@
   gap: 8px;
   cursor: pointer;
   font-size: 14px;
-  color: var(--label-color, #1e293b) !important;
+  color: #364153 !important; /* same as admin text-gray-700 */
   margin-bottom: 4px;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .gform-wrapper .gform-option-label input[type="radio"] {
@@ -803,7 +803,7 @@
 }
 
 .gform-wrapper .gform-input-wrap .gform-password-input {
-  padding-right: 36px !important;
+  padding-right: max(var(--input-padding-right), 36px) !important;
   text-overflow: ellipsis !important;
   white-space: nowrap !important;
   overflow: hidden !important;
@@ -832,7 +832,7 @@
 .gform-wrapper .gform-multiselect-trigger,
 .gform-wrapper .gform-dropdown-trigger {
   position: relative !important;
-  padding-right: 36px !important;
+  padding-right: max(var(--input-padding-right), 36px) !important;
 }
 
 .gform-wrapper .gform-multiselect-trigger div,
@@ -874,7 +874,7 @@
 
 .gform-wrapper .gform-input-wrap input[type="date"] ~ .gform-placeholder,
 .gform-wrapper .gform-input-wrap input[type="time"] ~ .gform-placeholder {
-  top: 50% !important;
+  top: calc(var(--input-padding-top) + (var(--input-font-size) / 2) + 3px) !important;
   bottom: auto !important;
   left: calc(var(--input-padding-left) + var(--input-border-width)) !important;
   right: auto !important;
@@ -886,7 +886,7 @@
 .gform-wrapper .gform-input-wrap input[type="date"],
 .gform-wrapper .gform-input-wrap input[type="time"] {
   min-height: auto !important;
-  padding-right: 36px !important;
+  padding-right: max(var(--input-padding-right), 36px) !important;
   text-overflow: ellipsis !important;
   white-space: nowrap !important;
   overflow: hidden !important;
@@ -894,7 +894,7 @@
 
 .gform-wrapper .gform-input-wrap input[type="date"] ~ .gform-placeholder,
 .gform-wrapper .gform-input-wrap input[type="time"] ~ .gform-placeholder {
-  max-width: calc(100% - 48px) !important;
+  max-width: calc(100% - var(--input-padding-left) - max(var(--input-padding-right), 36px)) !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
   white-space: nowrap !important;
@@ -931,6 +931,12 @@
   margin: 0 0 6px 0 !important;
   white-space: normal !important;
   word-break: break-word !important;
+}
+.gform-success-message img {
+  display: block;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 6px 0;
 }
 
 .gform-success-message blockquote {
@@ -986,4 +992,75 @@
 
 .gform-wrapper.pos-sticky-bottom .gform-popup-box.align-right {
   right: 24px !important;
+}
+
+/* Label same width as its field, so left / center / right align with the field edges */
+.gform-wrapper .gform-field-group > .gform-label {
+  width: var(--input-width) !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Split name: First / Last inputs stay on one line even if one label wraps */
+.gform-wrapper .gform-split-name-grid {
+  align-items: start !important;
+}
+
+/* Help icon flows inline with the label text and wraps inside its own column */
+.gform-wrapper .gform-label > span {
+  display: inline !important;
+}
+.gform-wrapper .gform-label .gform-help-icon {
+  display: inline-flex !important;
+  vertical-align: middle !important;
+  margin-left: 3px !important;
+  margin-top: 0 !important;
+}
+
+/* File upload text: single line with ellipsis, like other fields */
+.gform-wrapper .gform-file-upload-box {
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+.gform-wrapper .gform-file-upload-box .gform-file-upload-text {
+  display: block !important;
+  max-width: 100% !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* ==========================================================================
+   Date & Time picker - same as admin Live Preview
+   ========================================================================== */
+
+/* Same height as the other inputs */
+.gform-wrapper .gform-input-wrap input[type="date"].gform-input,
+.gform-wrapper .gform-input-wrap input[type="time"].gform-input {
+  height: calc(var(--input-padding-top) + var(--input-padding-bottom) + var(--input-font-size) + 6px) !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Placeholder: input font, padding-left start, stops 40px before the icon */
+.gform-wrapper .gform-input-wrap input[type="date"] ~ .gform-placeholder,
+.gform-wrapper .gform-input-wrap input[type="time"] ~ .gform-placeholder {
+  left: calc(var(--input-padding-left) + var(--input-border-width)) !important;
+  right: auto !important;
+  max-width: calc(100% - var(--input-padding-left) - max(var(--input-padding-right), 36px)) !important;
+  font-size: var(--input-font-size) !important;
+  font-weight: var(--input-font-weight) !important;
+  line-height: normal !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  top: calc(var(--input-border-width) + var(--input-padding-top) + (var(--input-font-size) / 2) + 3px) !important;
+  bottom: auto !important;
+  transform: translateY(-50%) !important;
+}
+
+/* Split name: labels may wrap inside their own column, so the * never runs under the next label */
+.gform-wrapper .gform-split-name-grid .gform-label {
+  overflow-wrap: anywhere !important;
+  min-width: 0 !important;
 }
